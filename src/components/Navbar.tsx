@@ -63,18 +63,27 @@ export function Navbar({ onLogin, onSignup }: { onLogin: () => void; onSignup: (
                 </DropdownMenu>
               </div>
             ) : (
-              <>
-                <Button variant="ghost" size="sm" onClick={onLogin}>
-                  Log in
-                </Button>
-                <Button
-                  size="sm"
-                  onClick={onSignup}
-                  className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
-                >
-                  Sign up
-                </Button>
-              </>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="sm" className="flex items-center gap-2">
+                    <User className="h-4 w-4" />
+                    <span className="hidden sm:inline">Account</span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuLabel>Welcome to Aureon</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={onLogin} className="cursor-pointer">
+                    Log in
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={onSignup} className="cursor-pointer font-semibold text-primary">
+                    Sign up
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem className="cursor-pointer">Help Center</DropdownMenuItem>
+                  <DropdownMenuItem className="cursor-pointer">Contact Support</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             )}
           </div>
         </div>

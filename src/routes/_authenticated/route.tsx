@@ -41,7 +41,7 @@ function AuthenticatedLayout() {
         <Outlet />
       </main>
       <Footer />
-      <AuthModal open={authOpen} onOpenChange={setAuthOpen} initialMode={mode} />
+      <AuthModal open={authOpen} onOpenChange={setAuthOpen} mode={mode} onModeChange={setMode} />
       <Toaster />
     </div>
   );

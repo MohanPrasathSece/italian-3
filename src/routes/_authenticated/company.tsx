@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_authenticated/company")({
-  ssr: false,
   head: () => ({
     meta: [
       { title: "Company — Aureon Capital" },

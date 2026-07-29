@@ -10,26 +10,26 @@ export type Country = {
 };
 
 export const COUNTRIES: Country[] = [
-  { name: "Switzerland", code: "CH", dialCode: "41", regex: /^(0041|\+41|0)?([1-9]\d{8})$/, example: "+41791234567" },
-  { name: "France", code: "FR", dialCode: "33", regex: /^(0033|\+33|0)?([1-9]\d{8})$/, example: "+33612345678" },
-  { name: "Belgium", code: "BE", dialCode: "32", regex: /^(0032|\+32|0)?([1-9]\d{8})$/, example: "+32470123456" },
+  { name: "Svizzera", code: "CH", dialCode: "41", regex: /^(0041|\+41|0)?([1-9]\d{8})$/, example: "+41791234567" },
+  { name: "Francia", code: "FR", dialCode: "33", regex: /^(0033|\+33|0)?([1-9]\d{8})$/, example: "+33612345678" },
+  { name: "Belgio", code: "BE", dialCode: "32", regex: /^(0032|\+32|0)?([1-9]\d{8})$/, example: "+32470123456" },
   { name: "Canada", code: "CA", dialCode: "1", regex: /^(001|\+1)?([2-9]\d{9})$/, example: "+14161234567" },
-  { name: "USA", code: "US", dialCode: "1", regex: /^(001|\+1)?([2-9]\d{9})$/, example: "+12121234567" },
-  { name: "UK", code: "GB", dialCode: "44", regex: /^(0044|\+44|0)?(7\d{9})$/, example: "+447712345678" },
-  { name: "Germany", code: "DE", dialCode: "49", regex: /^(0049|\+49|0)?([1-9]\d{9,10})$/, example: "+4915112345678" },
-  { name: "Spain", code: "ES", dialCode: "34", regex: /^(0034|\+34)?([67]\d{8})$/, example: "+34612345678" },
-  { name: "Italy", code: "IT", dialCode: "39", regex: /^(0039|\+39)?([3]\d{8,9})$/, example: "+393123456789" },
-  { name: "Netherlands", code: "NL", dialCode: "31", regex: /^(0031|\+31|0)?([6]\d{8})$/, example: "+31612345678" },
-  { name: "Sweden", code: "SE", dialCode: "46", regex: /^(0046|\+46|0)?([7]\d{8})$/, example: "+46701234567" },
+  { name: "Stati Uniti", code: "US", dialCode: "1", regex: /^(001|\+1)?([2-9]\d{9})$/, example: "+12121234567" },
+  { name: "Regno Unito", code: "GB", dialCode: "44", regex: /^(0044|\+44|0)?(7\d{9})$/, example: "+447712345678" },
+  { name: "Germania", code: "DE", dialCode: "49", regex: /^(0049|\+49|0)?([1-9]\d{9,10})$/, example: "+4915112345678" },
+  { name: "Spagna", code: "ES", dialCode: "34", regex: /^(0034|\+34)?([67]\d{8})$/, example: "+34612345678" },
+  { name: "Italia", code: "IT", dialCode: "39", regex: /^(0039|\+39)?([3]\d{8,9})$/, example: "+393123456789" },
+  { name: "Paesi Bassi", code: "NL", dialCode: "31", regex: /^(0031|\+31|0)?([6]\d{8})$/, example: "+31612345678" },
+  { name: "Svezia", code: "SE", dialCode: "46", regex: /^(0046|\+46|0)?([7]\d{8})$/, example: "+46701234567" },
   { name: "Australia", code: "AU", dialCode: "61", regex: /^(0061|\+61|0)?([4]\d{8})$/, example: "+61412345678" },
   { name: "India", code: "IN", dialCode: "91", regex: /^(0091|\+91)?([6-9]\d{9})$/, example: "+919123456789" },
-  { name: "UAE", code: "AE", dialCode: "971", regex: /^(00971|\+971|0)?([5]\d{8})$/, example: "+971501234567" },
+  { name: "Emirati Arabi Uniti", code: "AE", dialCode: "971", regex: /^(00971|\+971|0)?([5]\d{8})$/, example: "+971501234567" },
   { name: "Singapore", code: "SG", dialCode: "65", regex: /^(0065|\+65)?([89]\d{7})$/, example: "+6581234567" },
-  { name: "South Africa", code: "ZA", dialCode: "27", regex: /^(0027|\+27|0)?([6-8]\d{8})$/, example: "+27821234567" },
-  { name: "Brazil", code: "BR", dialCode: "55", regex: /^(0055|\+55)?([1-9]{2}[9]\d{8})$/, example: "+5511912345678" },
-  { name: "Mexico", code: "MX", dialCode: "52", regex: /^(0052|\+52)?([1-9]\d{9})$/, example: "+525512345678" },
-  { name: "Japan", code: "JP", dialCode: "81", regex: /^(0081|\+81|0)?([789]0\d{8})$/, example: "+819012345678" },
-  { name: "Cyprus", code: "CY", dialCode: "357", regex: /^(00357|\+357)?([9]\d{7})$/, example: "+35799123456" }
+  { name: "Sudafrica", code: "ZA", dialCode: "27", regex: /^(0027|\+27|0)?([6-8]\d{8})$/, example: "+27821234567" },
+  { name: "Brasile", code: "BR", dialCode: "55", regex: /^(0055|\+55)?([1-9]{2}[9]\d{8})$/, example: "+5511912345678" },
+  { name: "Messico", code: "MX", dialCode: "52", regex: /^(0052|\+52)?([1-9]\d{9})$/, example: "+525512345678" },
+  { name: "Giappone", code: "JP", dialCode: "81", regex: /^(0081|\+81|0)?([789]0\d{8})$/, example: "+819012345678" },
+  { name: "Cipro", code: "CY", dialCode: "357", regex: /^(00357|\+357)?([9]\d{7})$/, example: "+35799123456" }
 ];
 
 export function getCountryByCode(code: string) {

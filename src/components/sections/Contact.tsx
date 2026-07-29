@@ -99,20 +99,21 @@ export function Contact({ isEmbedded }: ContactProps) {
         <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" required disabled={loading} />
       </div>
       
-      <div className="grid grid-cols-3 gap-4">
-        <div className="col-span-1 space-y-2">
+      <div className="flex flex-col sm:flex-row gap-4">
+        <div className="flex-1 space-y-2">
            <Label>Paese <span className="text-red-500">*</span></Label>
            <CountrySelect value={countryCode} onChange={setCountryCode} disabled={loading} />
         </div>
-        <div className="col-span-2 space-y-2">
+        <div className="flex-1 space-y-2">
            <Label htmlFor="phone">Telefono <span className="text-red-500">*</span></Label>
            <Input 
-              id="phone" 
-              value={phone} 
-              onChange={(e) => setPhone(e.target.value)} 
-              placeholder={currentCountry.example} 
-              required 
-              disabled={loading} 
+             id="phone" 
+             placeholder={currentCountry.example} 
+             value={phone} 
+             onChange={(e) => setPhone(e.target.value)} 
+             disabled={loading}
+             required 
+             className="bg-background/50 border-border/50 text-foreground transition-colors hover:bg-background/80 focus:border-primary h-10"
            />
         </div>
       </div>

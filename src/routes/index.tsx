@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/sections/Hero";
+import { Markets } from "@/components/sections/Markets";
 import { Services } from "@/components/sections/Services";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";

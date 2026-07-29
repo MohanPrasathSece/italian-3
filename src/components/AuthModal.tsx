@@ -14,19 +14,22 @@ type Mode = "login" | "signup";
 export function AuthModal({
   open,
   onOpenChange,
-  initialMode = "login",
+  mode,
+  onModeChange,
   onSuccess,
 }: {
   open: boolean;
   onOpenChange: (o: boolean) => void;
-  initialMode?: Mode;
+  mode: Mode;
+  onModeChange?: (m: Mode) => void;
   onSuccess?: () => void;
 }) {
-  const [mode, setMode] = useState<Mode>(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+  const setMode = (m: Mode) => onModeChange?.(m);
 
   const resetFields = () => {
     setEmail("");

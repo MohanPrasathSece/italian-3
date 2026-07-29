@@ -30,8 +30,8 @@
   --color-ring: var(--ring);
   --color-gold: var(--gold);
   --color-emerald-glow: var(--emerald-glow);
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {

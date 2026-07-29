@@ -64,7 +64,8 @@ function Index() {
       <AuthModal
         open={authOpen}
         onOpenChange={setAuthOpen}
-        initialMode={mode}
+        mode={mode}
+        onModeChange={setMode}
         onSuccess={handleAuthSuccess}
       />
       <Toaster />

@@ -20,27 +20,27 @@ export function Hero({ onSignup }: { onSignup: () => void }) {
         <div>
           <div className="inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs text-muted-foreground mb-6">
             <ShieldCheck className="h-3.5 w-3.5 text-accent" />
-            Regulated · Insured custody · $2B+ AUM
+            Regolamentato · Custodia assicurata · $2B+ AUM
           </div>
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05]">
-            Institutional-grade <span className="text-gradient-gold">crypto</span> investing.
+            Investimenti in <span className="text-gradient-gold">crypto</span> di livello istituzionale.
           </h1>
           <p className="mt-6 text-lg text-muted-foreground max-w-lg">
-            Aureon Capital gives you managed portfolios, staking, and quantitative strategies
-            across 40+ digital assets — with the security of a Swiss bank.
+            Aureon Capital ti offre portafogli gestiti, staking e strategie quantitative
+            su oltre 40 asset digitali — con la sicurezza di una banca svizzera.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button size="lg" onClick={onSignup} className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold glow-gold">
-              Open account <ArrowRight className="ml-2 h-4 w-4" />
+              Apri un conto <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
             <Button size="lg" variant="outline" asChild>
-              <a href="#services">Explore strategies</a>
+              <a href="#services">Esplora le strategie</a>
             </Button>
           </div>
           <div className="mt-10 grid grid-cols-3 gap-6 max-w-md">
-            <Stat value="$2.1B" label="Assets managed" />
-            <Stat value="180k+" label="Investors" />
-            <Stat value="18.4%" label="Avg. annual yield" />
+            <Stat value="$2.1B" label="Asset gestiti" />
+            <Stat value="180k+" label="Investitori" />
+            <Stat value="18.4%" label="Rendimento annuo medio" />
           </div>
         </div>
         <div className="relative">
@@ -57,7 +57,7 @@ export function Hero({ onSignup }: { onSignup: () => void }) {
               <TrendingUp className="h-5 w-5 text-accent" />
             </div>
             <div>
-              <div className="text-xs text-muted-foreground">Portfolio 30d</div>
+              <div className="text-xs text-muted-foreground">Portafoglio 30g</div>
               <div className="font-display font-bold text-lg text-accent">+12.84%</div>
             </div>
           </div>

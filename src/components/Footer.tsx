@@ -7,11 +7,11 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
         <div className="flex items-center gap-2">
           <Coins className="h-4 w-4 text-primary" />
-          <span>© {new Date().getFullYear()} VertexIQ. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} VertexIQ. Tutti i diritti riservati.</span>
         </div>
         <div className="flex gap-6">
-          <Link to="/terms" className="hover:text-foreground transition">Terms & Conditions</Link>
-          <Link to="/privacy" className="hover:text-foreground transition">Privacy Policy</Link>
+          <Link to="/terms" className="hover:text-foreground transition">Termini e Condizioni</Link>
+          <Link to="/privacy" className="hover:text-foreground transition">Informativa sulla Privacy</Link>
         </div>
       </div>
     </footer>

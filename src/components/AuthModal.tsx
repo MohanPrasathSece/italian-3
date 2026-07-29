@@ -54,7 +54,7 @@ export function AuthModal({
       if (mode === "login") {
         if (!email.trim()) {
           setStatus("invalid");
-          setErrorMsg("Email is required.");
+          setErrorMsg("L'email è obbligatoria.");
           setIsLoading(false);
           return;
         }
@@ -74,13 +74,13 @@ export function AuthModal({
           onSuccess?.();
         } else {
           setStatus("error");
-          setErrorMsg(data.error || "Login failed.");
+          setErrorMsg(data.error || "Accesso fallito.");
         }
       } else {
         // Signup
         if (!fullName.trim() || !email.trim() || !phone.trim()) {
           setStatus("invalid");
-          setErrorMsg("Please fill in all required fields.");
+          setErrorMsg("Si prega di compilare tutti i campi obbligatori.");
           setIsLoading(false);
           return;
         }
@@ -88,7 +88,7 @@ export function AuthModal({
         if (!validatePhone(phone, countryCode)) {
           setStatus("invalid");
           const country = getCountryByCode(countryCode);
-          setErrorMsg(`Invalid phone format. Example: ${country.example}`);
+          setErrorMsg(`Formato numero non valido. Esempio: ${country.example}`);
           setIsLoading(false);
           return;
         }
@@ -118,17 +118,17 @@ export function AuthModal({
         } else {
           if (data.reason === "invalid_lead") {
              setStatus("invalid");
-             setErrorMsg("We couldn't process your enquiry with the information provided. Please review your details and try again.");
+             setErrorMsg("Non è stato possibile elaborare la tua richiesta con le informazioni fornite. Rivedi i dettagli e riprova.");
           } else {
              setStatus("error");
-             setErrorMsg("An unexpected error occurred. Please try again later.");
+             setErrorMsg("Si è verificato un errore imprevisto. Riprova più tardi.");
           }
         }
       }
     } catch (err) {
       console.error(err);
       setStatus("error");
-      setErrorMsg("A network error occurred. Please try again later.");
+      setErrorMsg("Si è verificato un errore di rete. Riprova più tardi.");
     } finally {
       setIsLoading(false);
     }
@@ -141,19 +141,19 @@ export function AuthModal({
       <DialogContent className="glass border-border/60 sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-2xl">
-            {mode === "login" ? "Welcome back" : "Create your account"}
+            {mode === "login" ? "Bentornato" : "Crea il tuo account"}
           </DialogTitle>
           <DialogDescription>
             {mode === "login"
-              ? "Sign in to access the Aureon members area."
-              : "Start investing in minutes. No fees on your first trade."}
+              ? "Accedi all'area riservata ai membri di Aureon."
+              : "Inizia a investire in pochi minuti. Nessuna commissione sul tuo primo trade."}
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleEmailSubmit} className="space-y-4 mt-4">
           {mode === "signup" && (
             <div className="space-y-2">
-              <Label htmlFor="auth-name">Full name <span className="text-red-500">*</span></Label>
+              <Label htmlFor="auth-name">Nome e cognome <span className="text-red-500">*</span></Label>
               <Input
                 id="auth-name"
                 required
@@ -180,11 +180,11 @@ export function AuthModal({
           {mode === "signup" && (
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label>Country <span className="text-red-500">*</span></Label>
+                <Label>Paese <span className="text-red-500">*</span></Label>
                 <CountrySelect value={countryCode} onChange={setCountryCode} disabled={isLoading} />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="auth-phone">Phone Number <span className="text-red-500">*</span></Label>
+                <Label htmlFor="auth-phone">Numero di telefono <span className="text-red-500">*</span></Label>
                 <Input
                   id="auth-phone"
                   required
@@ -200,7 +200,7 @@ export function AuthModal({
           {status === 'exists' && (
             <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-500 flex items-start gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-              <p className="text-xs font-medium">It looks like you've already registered. We've recognized your details and will log you in shortly. (Please switch to Login)</p>
+              <p className="text-xs font-medium">Sembra che tu sia già registrato. Abbiamo riconosciuto i tuoi dettagli. (Passa al Login)</p>
             </div>
           )}
 
@@ -219,25 +219,25 @@ export function AuthModal({
             {isLoading ? (
                <span className="flex items-center gap-2">
                  <div className="w-4 h-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
-                 Please wait...
+                 Attendere prego...
                </span>
-            ) : mode === "login" ? "Sign in" : "Create account"}
+            ) : mode === "login" ? "Accedi" : "Crea account"}
           </Button>
         </form>
 
         <div className="text-center text-sm text-muted-foreground mt-4">
           {mode === "login" ? (
             <>
-              New here?{" "}
+              Nuovo qui?{" "}
               <button type="button" className="text-primary hover:underline" onClick={() => setMode("signup")}>
-                Create an account
+                Crea un account
               </button>
             </>
           ) : (
             <>
-              Have an account?{" "}
+              Hai già un account?{" "}
               <button type="button" className="text-primary hover:underline" onClick={() => setMode("login")}>
-                Sign in
+                Accedi
               </button>
             </>
           )}

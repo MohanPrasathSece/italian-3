@@ -2,61 +2,61 @@ export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen pt-32 pb-24">
       <div className="mx-auto max-w-4xl px-6 prose prose-invert prose-headings:text-foreground prose-a:text-primary">
-        <h1 className="text-4xl md:text-5xl font-bold mb-8">Privacy Policy</h1>
-        <p className="text-muted-foreground mb-12">Last Updated: {new Date().toLocaleDateString()}</p>
+        <h1 className="text-4xl md:text-5xl font-bold mb-8">Informativa sulla Privacy</h1>
+        <p className="text-muted-foreground mb-12">Ultimo aggiornamento: {new Date().toLocaleDateString()}</p>
 
         <p>
-          At VertexIQ, we take your privacy seriously. This Privacy Policy describes how we collect, use, and protect your information when you use our website and services.
+          In VertexIQ, prendiamo molto sul serio la tua privacy. Questa Informativa sulla Privacy descrive come raccogliamo, utilizziamo e proteggiamo le tue informazioni quando usi il nostro sito web e i nostri servizi.
         </p>
 
-        <h2 className="text-2xl font-bold mt-12 mb-4">1. Information Collection</h2>
+        <h2 className="text-2xl font-bold mt-12 mb-4">1. Raccolta delle informazioni</h2>
         <p>
-          We collect information that you provide directly to us when you fill out forms, register for an account, or contact us. This includes your name, email address, phone number, and country of residence.
+          Raccogliamo le informazioni che ci fornisci direttamente quando compili moduli, registri un account o ci contatti. Ciò include nome, indirizzo email, numero di telefono e paese di residenza.
         </p>
 
-        <h2 className="text-2xl font-bold mt-12 mb-4">2. Data Usage</h2>
+        <h2 className="text-2xl font-bold mt-12 mb-4">2. Utilizzo dei dati</h2>
         <p>
-          We use the information we collect to provide, maintain, and improve our services, to communicate with you, and to personalize your experience. We may use your email to send important account updates or marketing materials, which you can opt out of.
+          Utilizziamo le informazioni raccolte per fornire, mantenere e migliorare i nostri servizi, per comunicare con te e per personalizzare la tua esperienza. Potremmo utilizzare la tua email per inviarti aggiornamenti importanti sull'account o materiale di marketing, dai quali puoi annullare l'iscrizione.
         </p>
 
-        <h2 className="text-2xl font-bold mt-12 mb-4">3. CRM Processing</h2>
+        <h2 className="text-2xl font-bold mt-12 mb-4">3. Elaborazione CRM</h2>
         <p>
-          When you submit a contact form or sign up for an account, your details (including phone number and email) are securely transmitted to our Customer Relationship Management (CRM) system to verify lead validity and prevent duplicate accounts. This ensures the integrity of our platform.
+          Quando invii un modulo di contatto o ti registri per un account, i tuoi dettagli (inclusi numero di telefono ed email) vengono trasmessi in modo sicuro al nostro sistema CRM (Customer Relationship Management) per verificare la validità del contatto ed evitare account duplicati. Ciò garantisce l'integrità della nostra piattaforma.
         </p>
 
-        <h2 className="text-2xl font-bold mt-12 mb-4">4. Cookies and Tracking</h2>
+        <h2 className="text-2xl font-bold mt-12 mb-4">4. Cookie e Tracciamento</h2>
         <p>
-          We use cookies and similar tracking technologies to track activity on our service and hold certain information. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.
+          Utilizziamo cookie e tecnologie di tracciamento simili per tracciare l'attività sul nostro servizio e conservare determinate informazioni. Puoi impostare il tuo browser in modo che rifiuti tutti i cookie o indichi quando viene inviato un cookie.
         </p>
 
-        <h2 className="text-2xl font-bold mt-12 mb-4">5. Security</h2>
+        <h2 className="text-2xl font-bold mt-12 mb-4">5. Sicurezza</h2>
         <p>
-          We implement a variety of security measures, including military-grade encryption and secure private blob storage, to maintain the safety of your personal information. However, no method of transmission over the Internet is 100% secure.
+          Implementiamo una serie di misure di sicurezza, inclusa la crittografia di livello militare e un archivio privato sicuro, per mantenere la sicurezza delle tue informazioni personali. Tuttavia, nessun metodo di trasmissione su Internet è sicuro al 100%.
         </p>
 
-        <h2 className="text-2xl font-bold mt-12 mb-4">6. Data Retention</h2>
+        <h2 className="text-2xl font-bold mt-12 mb-4">6. Conservazione dei dati</h2>
         <p>
-          We will retain your personal information only for as long as is necessary for the purposes set out in this Privacy Policy, and to the extent necessary to comply with our legal obligations.
+          Conserveremo le tue informazioni personali solo per il tempo necessario agli scopi indicati in questa Informativa sulla Privacy e nella misura necessaria per conformarci ai nostri obblighi legali.
         </p>
 
-        <h2 className="text-2xl font-bold mt-12 mb-4">7. User Rights</h2>
+        <h2 className="text-2xl font-bold mt-12 mb-4">7. Diritti dell'utente</h2>
         <p>
-          Depending on your location, you may have rights under data protection laws, including the right to access, correct, or delete your personal data. Please contact us to exercise these rights.
+          A seconda della tua posizione, potresti avere dei diritti ai sensi delle leggi sulla protezione dei dati, incluso il diritto di accedere, correggere o eliminare i tuoi dati personali. Contattaci per esercitare questi diritti.
         </p>
 
-        <h2 className="text-2xl font-bold mt-12 mb-4">8. Marketing and Third Parties</h2>
+        <h2 className="text-2xl font-bold mt-12 mb-4">8. Marketing e Terze parti</h2>
         <p>
-          We do not sell your personal information to third parties. We may share information with trusted third parties who assist us in operating our website, conducting our business, or servicing you, so long as those parties agree to keep this information confidential.
+          Non vendiamo le tue informazioni personali a terzi. Potremmo condividere le informazioni con terze parti fidate che ci assistono nell'operatività del nostro sito web, nella conduzione della nostra attività o nella fornitura di servizi per te, a condizione che tali parti accettino di mantenere riservate queste informazioni.
         </p>
 
-        <h2 className="text-2xl font-bold mt-12 mb-4">9. International Transfers</h2>
+        <h2 className="text-2xl font-bold mt-12 mb-4">9. Trasferimenti Internazionali</h2>
         <p>
-          Your information, including Personal Data, may be transferred to — and maintained on — computers located outside of your state, province, country, or other governmental jurisdiction where the data protection laws may differ.
+          Le tue informazioni, inclusi i Dati Personali, possono essere trasferite e mantenute su computer situati al di fuori del tuo stato, provincia, nazione o altra giurisdizione governativa in cui le leggi sulla protezione dei dati potrebbero differire.
         </p>
 
-        <h2 className="text-2xl font-bold mt-12 mb-4">10. Contact Us</h2>
+        <h2 className="text-2xl font-bold mt-12 mb-4">10. Contattaci</h2>
         <p>
-          If you have any questions about this Privacy Policy, please contact us at privacy@vertexiq.com.
+          Se hai domande in merito a questa Informativa sulla Privacy, ti preghiamo di contattarci all'indirizzo privacy@vertexiq.com.
         </p>
       </div>
     </div>

@@ -1,10 +1,10 @@
 import { CheckCircle2 } from "lucide-react";
 
 const points = [
-  "SOC 2 Type II certified with continuous third-party audits",
-  "$500M crime insurance on custodied assets via Lloyd's of London",
-  "Licensed under FINMA (CH), FCA (UK) and MAS (SG)",
-  "24/7 human support from crypto specialists — no bots, no scripts",
+  "Certificazione SOC 2 Type II con audit continui di terze parti",
+  "Assicurazione contro i crimini informatici di $500M sugli asset in custodia tramite Lloyd's of London",
+  "Autorizzati da FINMA (CH), FCA (UK) e MAS (SG)",
+  "Supporto umano 24/7 da specialisti crypto — nessun bot, nessuno script",
 ];
 
 export function About() {
@@ -14,21 +14,21 @@ export function About() {
         <div className="glass rounded-3xl p-10 relative overflow-hidden">
           <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-primary/20 blur-3xl" />
           <div className="grid grid-cols-2 gap-6 relative">
-            <Metric big="12yr" small="Track record" />
-            <Metric big="40+" small="Assets supported" />
-            <Metric big="99.99%" small="Uptime SLA" />
-            <Metric big="0.75%" small="Flat annual fee" />
+            <Metric big="12yr" small="Storico" />
+            <Metric big="40+" small="Asset supportati" />
+            <Metric big="99.99%" small="SLA di uptime" />
+            <Metric big="0.75%" small="Commissione fissa" />
           </div>
         </div>
         <div>
-          <div className="text-sm font-semibold uppercase tracking-widest text-primary">About us</div>
+          <div className="text-sm font-semibold uppercase tracking-widest text-primary">Chi siamo</div>
           <h2 className="mt-3 text-4xl md:text-5xl font-bold">
-            Built by veterans of Wall Street & Web3.
+            Costruito da veterani di Wall Street & Web3.
           </h2>
           <p className="mt-4 text-muted-foreground text-lg">
-            Aureon Capital was founded in Zurich in 2014 by former Goldman Sachs traders and
-            Ethereum core contributors. We combine institutional risk discipline with native
-            crypto expertise.
+            Aureon Capital è stata fondata a Zurigo nel 2014 da ex trader di Goldman Sachs e 
+            collaboratori principali di Ethereum. Uniamo la disciplina del rischio istituzionale 
+            con l'esperienza nativa in ambito crypto.
           </p>
           <ul className="mt-8 space-y-3">
             {points.map((p) => (

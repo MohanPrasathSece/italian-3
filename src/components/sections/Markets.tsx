@@ -13,12 +13,12 @@ export function Markets() {
   return (
     <section id="markets" className="py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="text-sm font-semibold uppercase tracking-widest text-primary">Markets</div>
+        <div className="text-sm font-semibold uppercase tracking-widest text-primary">Mercati</div>
         <h2 className="mt-3 text-4xl md:text-5xl font-bold">
-          Live market snapshot.
+          Istantanea del mercato in tempo reale.
         </h2>
         <p className="mt-4 text-muted-foreground text-lg max-w-2xl">
-          Prices, market cap, and 24h movement for the assets available across Aureon portfolios.
+          Prezzi, capitalizzazione di mercato e variazioni nelle 24h per gli asset disponibili nei portafogli Aureon.
         </p>
 
         <div className="mt-12 glass rounded-3xl overflow-hidden">
@@ -27,10 +27,10 @@ export function Markets() {
               <thead>
                 <tr className="border-b border-border/60 text-sm text-muted-foreground">
                   <th className="px-6 py-4 font-medium">Asset</th>
-                  <th className="px-6 py-4 font-medium">Price</th>
-                  <th className="px-6 py-4 font-medium">24h change</th>
-                  <th className="px-6 py-4 font-medium">Market cap</th>
-                  <th className="px-6 py-4 font-medium hidden sm:table-cell">Trade</th>
+                  <th className="px-6 py-4 font-medium">Prezzo</th>
+                  <th className="px-6 py-4 font-medium">Variazione 24h</th>
+                  <th className="px-6 py-4 font-medium">Capitalizzazione</th>
+                  <th className="px-6 py-4 font-medium hidden sm:table-cell">Azioni</th>
                 </tr>
               </thead>
               <tbody className="text-sm">
@@ -57,7 +57,7 @@ export function Markets() {
                     <td className="px-6 py-4 text-muted-foreground">{a.cap}</td>
                     <td className="px-6 py-4 hidden sm:table-cell">
                       <button className="inline-flex items-center gap-1 text-primary hover:text-primary/80 transition text-sm font-medium">
-                        View <ArrowUpRight className="h-3.5 w-3.5" />
+                        Vedi <ArrowUpRight className="h-3.5 w-3.5" />
                       </button>
                     </td>
                   </tr>

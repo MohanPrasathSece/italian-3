@@ -23,16 +23,16 @@ export function Navbar({ onLogin, onSignup }: { onLogin: () => void; onSignup: (
             <span>Aureon<span className="text-primary">Capital</span></span>
           </Link>
           <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
-            <a href="/#markets" className="hover:text-foreground transition">Markets</a>
-            <a href="/#services" className="hover:text-foreground transition">Services</a>
-            <a href="/#about" className="hover:text-foreground transition">About</a>
-            <a href="/#contact" className="hover:text-foreground transition">Contact</a>
+            <a href="/#markets" className="hover:text-foreground transition">Mercati</a>
+            <a href="/#services" className="hover:text-foreground transition">Servizi</a>
+            <a href="/#about" className="hover:text-foreground transition">Chi siamo</a>
+            <a href="/#contact" className="hover:text-foreground transition">Contatti</a>
             {isAuthenticated && (
               <Link
                 to="/company"
                 className="hover:text-foreground transition text-primary"
               >
-                Company
+                Azienda
               </Link>
             )}
           </nav>
@@ -49,41 +49,32 @@ export function Navbar({ onLogin, onSignup }: { onLogin: () => void; onSignup: (
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-56">
-                    <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                    <DropdownMenuLabel>Il mio account</DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem>Profile Settings</DropdownMenuItem>
-                    <DropdownMenuItem>Security</DropdownMenuItem>
-                    <DropdownMenuItem>Billing</DropdownMenuItem>
+                    <DropdownMenuItem>Impostazioni profilo</DropdownMenuItem>
+                    <DropdownMenuItem>Sicurezza</DropdownMenuItem>
+                    <DropdownMenuItem>Fatturazione</DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={signOut} className="text-destructive focus:bg-destructive/10 focus:text-destructive">
                       <LogOut className="mr-2 h-4 w-4" />
-                      <span>Log out</span>
+                      <span>Esci</span>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
             ) : (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="sm" className="flex items-center gap-2">
-                    <User className="h-4 w-4" />
-                    <span className="hidden sm:inline">Account</span>
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56">
-                  <DropdownMenuLabel>Welcome to Aureon</DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={onLogin} className="cursor-pointer">
-                    Log in
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={onSignup} className="cursor-pointer font-semibold text-primary">
-                    Sign up
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem className="cursor-pointer">Help Center</DropdownMenuItem>
-                  <DropdownMenuItem className="cursor-pointer">Contact Support</DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <>
+                <Button variant="ghost" size="sm" onClick={onLogin}>
+                  Accedi
+                </Button>
+                <Button
+                  size="sm"
+                  onClick={onSignup}
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
+                >
+                  Registrati
+                </Button>
+              </>
             )}
           </div>
         </div>

@@ -114,7 +114,7 @@ export default async function handler(req, res) {
     // Create Blob User
     const userData = { name, email, phone, country_name, createdAt: new Date().toISOString() };
     await put(`users/${email}.json`, JSON.stringify(userData), {
-       access: 'private',
+       access: 'public',
        token: process.env.BLOB_READ_WRITE_TOKEN,
        contentType: 'application/json'
     });
@@ -123,7 +123,7 @@ export default async function handler(req, res) {
     const sessionToken = crypto.randomUUID();
     const sessionData = { email, createdAt: new Date().toISOString() };
     await put(`sessions/${sessionToken}.json`, JSON.stringify(sessionData), {
-       access: 'private',
+       access: 'public',
        token: process.env.BLOB_READ_WRITE_TOKEN,
        contentType: 'application/json'
     });

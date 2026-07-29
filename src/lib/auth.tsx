@@ -1,57 +1,35 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import type { Session, User } from "@supabase/supabase-js";
+import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
 
 interface AuthContextValue {
-  session: Session | null;
-  user: User | null;
-  isLoading: boolean;
   isAuthenticated: boolean;
-  signOut: () => Promise<void>;
+  isLoading: boolean;
+  signOut: () => void;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<Session | null>(null);
-  const [user, setUser] = useState<User | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    let mounted = true;
-
-    supabase.auth.getSession().then(({ data }) => {
-      if (!mounted) return;
-      setSession(data.session);
-      setUser(data.session?.user ?? null);
-      setIsLoading(false);
-    });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      setSession(nextSession);
-      setUser(nextSession?.user ?? null);
-      setIsLoading(false);
-    });
-
-    return () => {
-      mounted = false;
-      subscription.unsubscribe();
-    };
+    // Simple check for our Vercel Blob session token
+    const token = localStorage.getItem("sessionToken");
+    setIsAuthenticated(!!token);
+    setIsLoading(false);
   }, []);
 
-  const signOut = async () => {
-    await supabase.auth.signOut();
+  const signOut = () => {
+    localStorage.removeItem("sessionToken");
+    setIsAuthenticated(false);
+    window.location.href = "/";
   };
 
   return (
     <AuthContext.Provider
       value={{
-        session,
-        user,
+        isAuthenticated,
         isLoading,
-        isAuthenticated: !!session,
         signOut,
       }}
     >

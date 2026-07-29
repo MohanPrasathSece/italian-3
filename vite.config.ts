@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
@@ -8,26 +8,29 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+import type { ViteDevServer } from 'vite';
+import type { IncomingMessage, ServerResponse } from 'http';
+
 // Simple middleware to run API routes locally for dev
 const apiProxy = () => {
   return {
     name: 'api-proxy',
-    configureServer(server) {
-      server.middlewares.use(async (req, res, next) => {
+    configureServer(server: ViteDevServer) {
+      server.middlewares.use(async (req: IncomingMessage, res: ServerResponse, next: () => void) => {
         if (req.url && req.url.startsWith('/api/')) {
           try {
             // Buffer the request body for POST requests since Vercel does this automatically
             if (req.method === 'POST' || req.method === 'PUT' || req.method === 'PATCH') {
               let body = '';
-              req.on('data', chunk => {
+              req.on('data', (chunk: any) => {
                 body += chunk.toString();
               });
               await new Promise(resolve => req.on('end', resolve));
               if (body) {
                 try {
-                  req.body = JSON.parse(body);
+                  (req as any).body = JSON.parse(body);
                 } catch(e) {
-                  req.body = body;
+                  (req as any).body = body;
                 }
               }
             }
@@ -46,16 +49,16 @@ const apiProxy = () => {
               const module = await import(`file://${filePath}?t=${Date.now()}`);
               
               // Add simple res helpers
-              res.status = (code) => { res.statusCode = code; return res; };
-              res.json = (data) => { 
+              (res as any).status = (code: number) => { res.statusCode = code; return res; };
+              (res as any).json = (data: any) => { 
                 res.setHeader('Content-Type', 'application/json');
                 res.end(JSON.stringify(data)); 
               };
-              res.send = (data) => { res.end(data); };
+              (res as any).send = (data: any) => { res.end(data); };
               
               return module.default(req, res);
             }
-          } catch (e) {
+          } catch (e: any) {
             console.error('API Proxy Error:', e);
             if (!res.headersSent) {
                res.statusCode = 500;
@@ -71,14 +74,19 @@ const apiProxy = () => {
   };
 };
 
-export default defineConfig({
-  plugins: [
-    react(),
-    tailwindcss(),
-    tsconfigPaths(),
-    apiProxy()
-  ],
-  server: {
-    port: 3000,
-  }
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  Object.assign(process.env, env);
+
+  return {
+    plugins: [
+      react(),
+      tailwindcss(),
+      tsconfigPaths(),
+      apiProxy()
+    ],
+    server: {
+      port: 3000,
+    }
+  };
 });

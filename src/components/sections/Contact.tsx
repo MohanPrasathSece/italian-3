@@ -106,20 +106,14 @@ export function Contact({ isEmbedded }: ContactProps) {
         </div>
         <div className="col-span-2 space-y-2">
            <Label htmlFor="phone">Phone <span className="text-red-500">*</span></Label>
-           <div className="flex">
-             <div className="flex items-center px-3 border border-r-0 border-border/50 bg-background/50 rounded-l-md text-muted-foreground text-sm">
-                +{currentCountry.dialCode}
-             </div>
-             <Input 
-                id="phone" 
-                value={phone} 
-                onChange={(e) => setPhone(e.target.value)} 
-                placeholder={currentCountry.example.replace(`+${currentCountry.dialCode}`, '')} 
-                className="rounded-l-none"
-                required 
-                disabled={loading} 
-             />
-           </div>
+           <Input 
+              id="phone" 
+              value={phone} 
+              onChange={(e) => setPhone(e.target.value)} 
+              placeholder={currentCountry.example} 
+              required 
+              disabled={loading} 
+           />
         </div>
       </div>
 
@@ -177,9 +171,7 @@ export function Contact({ isEmbedded }: ContactProps) {
             within a business day.
           </p>
           <div className="mt-10 space-y-5">
-            <ContactRow icon={Mail} label="Email" value="advisors@aureoncapital.com" />
-            <ContactRow icon={Phone} label="Phone" value="+41 44 555 0198" />
-            <ContactRow icon={MapPin} label="Headquarters" value="Bahnhofstrasse 21, Zurich" />
+            {/* Contact details removed as per request */}
           </div>
         </div>
         {formContent}

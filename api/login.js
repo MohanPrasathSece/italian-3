@@ -45,7 +45,7 @@ export default async function handler(req, res) {
     };
     
     await put(`sessions/${sessionToken}.json`, JSON.stringify(sessionData), {
-       access: 'private',
+       access: 'public',
        token: process.env.BLOB_READ_WRITE_TOKEN,
        contentType: 'application/json'
     });

@@ -185,20 +185,14 @@ export function AuthModal({
               </div>
               <div className="space-y-2">
                 <Label htmlFor="auth-phone">Phone Number <span className="text-red-500">*</span></Label>
-                <div className="flex">
-                  <div className="flex items-center px-3 border border-r-0 border-border/50 bg-background/50 rounded-l-md text-muted-foreground text-sm">
-                      +{currentCountry.dialCode}
-                  </div>
-                  <Input
-                    id="auth-phone"
-                    required
-                    placeholder={currentCountry.example.replace(`+${currentCountry.dialCode}`, '')}
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    disabled={isLoading}
-                    className="rounded-l-none"
-                  />
-                </div>
+                <Input
+                  id="auth-phone"
+                  required
+                  placeholder={currentCountry.example}
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  disabled={isLoading}
+                />
               </div>
             </div>
           )}

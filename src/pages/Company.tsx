@@ -1,5 +1,7 @@
 import { Contact } from "@/components/sections/Contact";
 import { Shield, TrendingUp, Cpu, Lock, Wallet, BarChart3, HelpCircle } from "lucide-react";
+import { motion } from "framer-motion";
+import { TradingChartAnimation } from "@/components/ui/TradingChartAnimation";
 import {
   Accordion,
   AccordionContent,
@@ -8,55 +10,72 @@ import {
 } from "@/components/ui/accordion";
 
 export default function Company() {
+  const fadeInUp = {
+    initial: { opacity: 0, y: 30 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: "-100px" },
+    transition: { duration: 0.6 }
+  };
+
   return (
     <div className="min-h-screen pt-32 pb-24">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="text-sm font-semibold uppercase tracking-widest text-primary mb-4">
-          Client Experience
-        </div>
-        <h1 className="text-4xl md:text-5xl font-bold max-w-4xl mb-6 text-foreground">
-          Growing and securing your <span className="text-gradient-gold">Digital Wealth.</span>
-        </h1>
-        <p className="text-lg text-muted-foreground max-w-2xl mb-16">
-          Understanding cryptocurrency basics and how we leverage institutional-grade technology to improve your investment amount safely.
-        </p>
+        <motion.div {...fadeInUp}>
+          <div className="text-sm font-semibold uppercase tracking-widest text-primary mb-4">
+            Client Experience
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold max-w-4xl mb-6 text-foreground">
+            Growing and securing your <span className="text-gradient-gold">Digital Wealth.</span>
+          </h1>
+          <p className="text-lg text-muted-foreground max-w-2xl mb-16">
+            Understanding cryptocurrency basics and how we leverage institutional-grade technology to improve your investment amount safely.
+          </p>
+        </motion.div>
 
         {/* Section 1: How we improve investment amount */}
-        <section className="mb-24">
-          <div className="flex items-center gap-3 mb-8">
-            <TrendingUp className="text-primary w-8 h-8" />
-            <h2 className="text-3xl font-bold">Growing Your Investment</h2>
+        <motion.section className="mb-24" {...fadeInUp}>
+          <div className="flex flex-col lg:flex-row gap-12 items-center mb-10">
+            <div className="flex-1">
+              <div className="flex items-center gap-3 mb-6">
+                <TrendingUp className="text-primary w-8 h-8" />
+                <h2 className="text-3xl font-bold">Growing Your Investment</h2>
+              </div>
+              <p className="text-muted-foreground max-w-xl">
+                We employ advanced AI market analysis and portfolio diversification strategies to maximize your returns while navigating market trends in crypto investing.
+              </p>
+            </div>
+            <div className="flex-1 w-full max-w-lg">
+              <TradingChartAnimation />
+            </div>
           </div>
-          <p className="text-muted-foreground mb-10 max-w-3xl">
-            We employ advanced AI market analysis and portfolio diversification strategies to maximize your returns while navigating market trends in crypto investing.
-          </p>
+          
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="glass rounded-2xl p-6 transition-all duration-300 hover:scale-105">
+            <motion.div whileHover={{ y: -10 }} className="glass rounded-2xl p-6">
               <Cpu className="text-primary w-10 h-10 mb-4" />
               <h3 className="text-xl font-bold mb-3">AI Market Analysis</h3>
               <p className="text-sm text-muted-foreground">
                 Our proprietary AI models analyze trading basics and complex market trends in real-time, executing trades with precision.
               </p>
-            </div>
-            <div className="glass rounded-2xl p-6 transition-all duration-300 hover:scale-105">
+            </motion.div>
+            <motion.div whileHover={{ y: -10 }} className="glass rounded-2xl p-6">
               <BarChart3 className="text-primary w-10 h-10 mb-4" />
               <h3 className="text-xl font-bold mb-3">Portfolio Diversification</h3>
               <p className="text-sm text-muted-foreground">
                 We spread investments across various digital assets and blockchain protocols to optimize risk-adjusted returns.
               </p>
-            </div>
-            <div className="glass rounded-2xl p-6 transition-all duration-300 hover:scale-105 bg-gradient-to-br from-primary/10 to-transparent">
+            </motion.div>
+            <motion.div whileHover={{ y: -10 }} className="glass rounded-2xl p-6 bg-gradient-to-br from-primary/10 to-transparent">
               <TrendingUp className="text-primary w-10 h-10 mb-4" />
               <h3 className="text-xl font-bold mb-3">Crypto Investing</h3>
               <p className="text-sm text-muted-foreground">
                 Access institutional-grade cryptocurrency investment strategies previously unavailable to everyday investors.
               </p>
-            </div>
+            </motion.div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Section 2: How safe and secure */}
-        <section className="mb-24">
+        <motion.section className="mb-24" {...fadeInUp}>
           <div className="flex items-center gap-3 mb-8">
             <Shield className="text-primary w-8 h-8" />
             <h2 className="text-3xl font-bold">Safe and Secure</h2>
@@ -107,10 +126,10 @@ export default function Company() {
               </ul>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Section 3: FAQ & Contact */}
-        <section className="mb-12">
+        <motion.section className="mb-12" {...fadeInUp}>
            <div className="grid lg:grid-cols-2 gap-16">
               <div>
                 <div className="flex items-center gap-3 mb-8">
@@ -152,7 +171,7 @@ export default function Company() {
                  </div>
               </div>
            </div>
-        </section>
+        </motion.section>
       </div>
     </div>
   );

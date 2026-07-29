@@ -25,7 +25,7 @@ export default function Home() {
   };
 
   const handleAuthSuccess = () => {
-    navigate({ to: "/company", replace: false });
+    navigate("/company");
   };
 
   return (

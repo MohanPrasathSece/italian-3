@@ -1,7 +1,15 @@
 import { Button } from "@/components/ui/button";
 import { Coins, LogOut, User } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export function Navbar({ onLogin, onSignup }: { onLogin: () => void; onSignup: () => void }) {
   const { user, isAuthenticated, signOut, isLoading } = useAuth();
@@ -22,8 +30,7 @@ export function Navbar({ onLogin, onSignup }: { onLogin: () => void; onSignup: (
             {isAuthenticated && (
               <Link
                 to="/company"
-                activeProps={{ className: "text-primary" }}
-                className="hover:text-foreground transition"
+                className="hover:text-foreground transition text-primary"
               >
                 Company
               </Link>
@@ -32,18 +39,28 @@ export function Navbar({ onLogin, onSignup }: { onLogin: () => void; onSignup: (
           <div className="flex items-center gap-2">
             {isLoading ? null : isAuthenticated ? (
               <div className="flex items-center gap-3">
-                <span className="hidden sm:inline text-sm text-muted-foreground">
-                  {user?.email}
-                </span>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={signOut}
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  <LogOut className="h-4 w-4" />
-                  <span className="sr-only">Sign out</span>
-                </Button>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="sm" className="flex items-center gap-2">
+                      <User className="h-4 w-4" />
+                      <span className="hidden sm:inline text-sm text-muted-foreground">
+                        {user?.email}
+                      </span>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-56">
+                    <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem>Profile Settings</DropdownMenuItem>
+                    <DropdownMenuItem>Security</DropdownMenuItem>
+                    <DropdownMenuItem>Billing</DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={signOut} className="text-destructive focus:bg-destructive/10 focus:text-destructive">
+                      <LogOut className="mr-2 h-4 w-4" />
+                      <span>Log out</span>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             ) : (
               <>

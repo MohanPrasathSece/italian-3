@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/sections/Hero";
@@ -10,32 +10,10 @@ import { Footer } from "@/components/Footer";
 import { AuthModal } from "@/components/AuthModal";
 import { Toaster } from "@/components/ui/sonner";
 
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Aureon Capital — Institutional Crypto Investment" },
-      {
-        name: "description",
-        content:
-          "Aureon Capital offers managed crypto portfolios, staking, and quant strategies with Swiss-grade custody. Open your account in minutes.",
-      },
-      { property: "og:title", content: "Aureon Capital — Institutional Crypto Investment" },
-      {
-        property: "og:description",
-        content:
-          "Managed crypto portfolios, staking, and quant strategies with Swiss-grade custody.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: Index,
-});
-
-function Index() {
+export default function Home() {
   const [authOpen, setAuthOpen] = useState(false);
   const [mode, setMode] = useState<"login" | "signup">("login");
-  const navigate = Route.useNavigate();
+  const navigate = useNavigate();
 
   const openLogin = () => {
     setMode("login");

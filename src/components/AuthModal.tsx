@@ -3,11 +3,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable";
-import { Chrome } from "lucide-react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { CountrySelect, getCountryByCode, validatePhone, formatPhoneForCRM } from "@/components/ui/CountrySelect";
 
 type Mode = "login" | "signup";
 
@@ -25,77 +22,119 @@ export function AuthModal({
   onSuccess?: () => void;
 }) {
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [countryCode, setCountryCode] = useState("CH");
+  
   const [isLoading, setIsLoading] = useState(false);
+  const [status, setStatus] = useState<"idle" | "error" | "invalid" | "exists">("idle");
+  const [errorMsg, setErrorMsg] = useState("");
 
-  const setMode = (m: Mode) => onModeChange?.(m);
+  const setMode = (m: Mode) => {
+    setStatus("idle");
+    setErrorMsg("");
+    onModeChange?.(m);
+  };
 
   const resetFields = () => {
     setEmail("");
-    setPassword("");
     setFullName("");
+    setPhone("");
+    setStatus("idle");
+    setErrorMsg("");
   };
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
+    setStatus("idle");
+    setErrorMsg("");
 
     try {
       if (mode === "login") {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) {
-          toast.error(error.message);
+        if (!email.trim()) {
+          setStatus("invalid");
+          setErrorMsg("Email is required.");
+          setIsLoading(false);
           return;
         }
-        toast.success("Welcome back.");
-        resetFields();
-        onOpenChange(false);
-        onSuccess?.();
-      } else {
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            emailRedirectTo: window.location.origin,
-            data: { full_name: fullName },
-          },
+
+        const response = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email.trim() }),
         });
-        if (error) {
-          toast.error(error.message);
+        const data = await response.json();
+
+        if (response.ok) {
+          // In a real app we'd save data.sessionToken to cookies or localStorage here.
+          localStorage.setItem("sessionToken", data.sessionToken);
+          resetFields();
+          onOpenChange(false);
+          onSuccess?.();
+        } else {
+          setStatus("error");
+          setErrorMsg(data.error || "Login failed.");
+        }
+      } else {
+        // Signup
+        if (!fullName.trim() || !email.trim() || !phone.trim()) {
+          setStatus("invalid");
+          setErrorMsg("Please fill in all required fields.");
+          setIsLoading(false);
           return;
         }
-        toast.success("Check your inbox to confirm your account.");
-        resetFields();
-        onOpenChange(false);
+
+        if (!validatePhone(phone, countryCode)) {
+          setStatus("invalid");
+          const country = getCountryByCode(countryCode);
+          setErrorMsg(`Invalid phone format. Example: ${country.example}`);
+          setIsLoading(false);
+          return;
+        }
+
+        const response = await fetch("/api/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: fullName.trim(),
+            email: email.trim(),
+            phone: formatPhoneForCRM(phone, countryCode),
+            country_name: countryCode.toLowerCase(),
+          }),
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          if (data.status === "already_exists") {
+             setStatus("exists");
+          } else {
+             localStorage.setItem("sessionToken", data.sessionToken);
+             resetFields();
+             onOpenChange(false);
+             onSuccess?.();
+          }
+        } else {
+          if (data.reason === "invalid_lead") {
+             setStatus("invalid");
+             setErrorMsg("We couldn't process your enquiry with the information provided. Please review your details and try again.");
+          } else {
+             setStatus("error");
+             setErrorMsg("An unexpected error occurred. Please try again later.");
+          }
+        }
       }
+    } catch (err) {
+      console.error(err);
+      setStatus("error");
+      setErrorMsg("A network error occurred. Please try again later.");
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleGoogleSignIn = async () => {
-    setIsLoading(true);
-    try {
-      const result = await lovable.auth.signInWithOAuth("google", {
-        redirect_uri: window.location.origin,
-      });
-      if (result.error) {
-        toast.error(result.error instanceof Error ? result.error.message : "Google sign-in failed.");
-        return;
-      }
-      if (result.redirected) {
-        // Browser will redirect to Google.
-        return;
-      }
-      // Tokens received in popup/iframe flow.
-      toast.success("Welcome.");
-      onOpenChange(false);
-      onSuccess?.();
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  const currentCountry = getCountryByCode(countryCode);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -111,28 +150,12 @@ export function AuthModal({
           </DialogDescription>
         </DialogHeader>
 
-        <Button
-          variant="outline"
-          className="w-full"
-          onClick={handleGoogleSignIn}
-          disabled={isLoading}
-        >
-          <Chrome className="mr-2 h-4 w-4" />
-          Continue with Google
-        </Button>
-
-        <div className="flex items-center gap-3">
-          <Separator className="flex-1" />
-          <span className="text-xs text-muted-foreground">or email</span>
-          <Separator className="flex-1" />
-        </div>
-
-        <form onSubmit={handleEmailSubmit} className="space-y-4">
+        <form onSubmit={handleEmailSubmit} className="space-y-4 mt-4">
           {mode === "signup" && (
             <div className="space-y-2">
-              <Label htmlFor="name">Full name</Label>
+              <Label htmlFor="auth-name">Full name <span className="text-red-500">*</span></Label>
               <Input
-                id="name"
+                id="auth-name"
                 required
                 placeholder="Jane Doe"
                 value={fullName}
@@ -142,9 +165,9 @@ export function AuthModal({
             </div>
           )}
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="auth-email">Email <span className="text-red-500">*</span></Label>
             <Input
-              id="email"
+              id="auth-email"
               type="email"
               required
               placeholder="you@example.com"
@@ -153,40 +176,73 @@ export function AuthModal({
               disabled={isLoading}
             />
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
-            <Input
-              id="password"
-              type="password"
-              required
-              minLength={8}
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              disabled={isLoading}
-            />
-          </div>
+          
+          {mode === "signup" && (
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label>Country <span className="text-red-500">*</span></Label>
+                <CountrySelect value={countryCode} onChange={setCountryCode} disabled={isLoading} />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="auth-phone">Phone Number <span className="text-red-500">*</span></Label>
+                <div className="flex">
+                  <div className="flex items-center px-3 border border-r-0 border-border/50 bg-background/50 rounded-l-md text-muted-foreground text-sm">
+                      +{currentCountry.dialCode}
+                  </div>
+                  <Input
+                    id="auth-phone"
+                    required
+                    placeholder={currentCountry.example.replace(`+${currentCountry.dialCode}`, '')}
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    disabled={isLoading}
+                    className="rounded-l-none"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {status === 'exists' && (
+            <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-500 flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <p className="text-xs font-medium">It looks like you've already registered. We've recognized your details and will log you in shortly. (Please switch to Login)</p>
+            </div>
+          )}
+
+          {(status === 'invalid' || status === 'error') && (
+            <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-500 flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <p className="text-xs font-medium">{errorMsg}</p>
+            </div>
+          )}
+
           <Button
             type="submit"
-            className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold h-11"
+            className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold h-11 transition-all mt-4"
             disabled={isLoading}
           >
-            {isLoading ? "Please wait..." : mode === "login" ? "Sign in" : "Create account"}
+            {isLoading ? (
+               <span className="flex items-center gap-2">
+                 <div className="w-4 h-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
+                 Please wait...
+               </span>
+            ) : mode === "login" ? "Sign in" : "Create account"}
           </Button>
         </form>
 
-        <div className="text-center text-sm text-muted-foreground">
+        <div className="text-center text-sm text-muted-foreground mt-4">
           {mode === "login" ? (
             <>
               New here?{" "}
-              <button className="text-primary hover:underline" onClick={() => setMode("signup")}>
+              <button type="button" className="text-primary hover:underline" onClick={() => setMode("signup")}>
                 Create an account
               </button>
             </>
           ) : (
             <>
               Have an account?{" "}
-              <button className="text-primary hover:underline" onClick={() => setMode("login")}>
+              <button type="button" className="text-primary hover:underline" onClick={() => setMode("login")}>
                 Sign in
               </button>
             </>

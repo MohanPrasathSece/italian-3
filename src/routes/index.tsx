@@ -34,6 +34,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [authOpen, setAuthOpen] = useState(false);
   const [mode, setMode] = useState<"login" | "signup">("login");
+  const navigate = Route.useNavigate();
 
   const openLogin = () => {
     setMode("login");
@@ -42,6 +43,10 @@ function Index() {
   const openSignup = () => {
     setMode("signup");
     setAuthOpen(true);
+  };
+
+  const handleAuthSuccess = () => {
+    navigate({ to: "/company", replace: false });
   };
 
   return (
@@ -54,7 +59,12 @@ function Index() {
         <Contact />
       </main>
       <Footer />
-      <AuthModal open={authOpen} onOpenChange={setAuthOpen} initialMode={mode} />
+      <AuthModal
+        open={authOpen}
+        onOpenChange={setAuthOpen}
+        initialMode={mode}
+        onSuccess={handleAuthSuccess}
+      />
       <Toaster />
     </div>
   );

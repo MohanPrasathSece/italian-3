@@ -55,6 +55,7 @@ function Index() {
       <Navbar onLogin={openLogin} onSignup={openSignup} />
       <main>
         <Hero onSignup={openSignup} />
+        <Markets />
         <Services />
         <About />
         <Contact />

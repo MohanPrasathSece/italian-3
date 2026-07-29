@@ -51,10 +51,6 @@ export function Navbar({ onLogin, onSignup }: { onLogin: () => void; onSignup: (
                   <DropdownMenuContent align="end" className="w-56">
                     <DropdownMenuLabel>Il mio account</DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem>Impostazioni profilo</DropdownMenuItem>
-                    <DropdownMenuItem>Sicurezza</DropdownMenuItem>
-                    <DropdownMenuItem>Fatturazione</DropdownMenuItem>
-                    <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={signOut} className="text-destructive focus:bg-destructive/10 focus:text-destructive">
                       <LogOut className="mr-2 h-4 w-4" />
                       <span>Esci</span>

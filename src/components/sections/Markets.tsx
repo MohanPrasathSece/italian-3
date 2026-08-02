@@ -18,7 +18,7 @@ export function Markets() {
           Istantanea del mercato in tempo reale.
         </h2>
         <p className="mt-4 text-muted-foreground text-lg max-w-2xl">
-          Prezzi, capitalizzazione di mercato e variazioni nelle 24h per gli asset disponibili nei portafogli Aureon.
+          Prezzi, capitalizzazione di mercato e variazioni nelle 24h per gli asset disponibili nei portafogli Everstone Finance.
         </p>
 
         <div className="mt-12 glass rounded-3xl overflow-hidden">

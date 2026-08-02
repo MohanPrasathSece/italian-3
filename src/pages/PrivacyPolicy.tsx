@@ -6,7 +6,7 @@ export default function PrivacyPolicy() {
         <p className="text-muted-foreground mb-12">Ultimo aggiornamento: {new Date().toLocaleDateString()}</p>
 
         <p>
-          In VertexIQ, prendiamo molto sul serio la tua privacy. Questa Informativa sulla Privacy descrive come raccogliamo, utilizziamo e proteggiamo le tue informazioni quando usi il nostro sito web e i nostri servizi.
+          In Everstone Finance, prendiamo molto sul serio la tua privacy. Questa Informativa sulla Privacy descrive come raccogliamo, utilizziamo e proteggiamo le tue informazioni quando usi il nostro sito web e i nostri servizi.
         </p>
 
         <h2 className="text-2xl font-bold mt-12 mb-4">1. Raccolta delle informazioni</h2>
@@ -56,7 +56,7 @@ export default function PrivacyPolicy() {
 
         <h2 className="text-2xl font-bold mt-12 mb-4">10. Contattaci</h2>
         <p>
-          Se hai domande in merito a questa Informativa sulla Privacy, ti preghiamo di contattarci all'indirizzo privacy@vertexiq.com.
+          Se hai domande in merito a questa Informativa sulla Privacy, ti preghiamo di contattarci.
         </p>
       </div>
     </div>

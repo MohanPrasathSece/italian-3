@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Coins, LogOut, User } from "lucide-react";
+import { Diamond, LogOut, User } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
 import {
@@ -19,8 +19,8 @@ export function Navbar({ onLogin, onSignup }: { onLogin: () => void; onSignup: (
       <div className="mx-auto max-w-7xl px-6 mt-4">
         <div className="glass rounded-2xl flex items-center justify-between px-5 py-3">
           <Link to="/" className="flex items-center gap-2 font-display font-bold text-lg">
-            <Coins className="h-6 w-6 text-primary" />
-            <span>Aureon<span className="text-primary">Capital</span></span>
+            <Diamond className="h-6 w-6 text-primary" />
+            <span>Everstone<span className="text-primary">Finance</span></span>
           </Link>
           <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
             <a href="/#markets" className="hover:text-foreground transition">Mercati</a>

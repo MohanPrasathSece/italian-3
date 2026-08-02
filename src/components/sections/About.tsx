@@ -26,7 +26,7 @@ export function About() {
             Costruito da veterani di Wall Street & Web3.
           </h2>
           <p className="mt-4 text-muted-foreground text-lg">
-            Aureon Capital è stata fondata a Zurigo nel 2014 da ex trader di Goldman Sachs e 
+            Everstone Finance è stata fondata a Zurigo nel 2014 da ex trader di Goldman Sachs e 
             collaboratori principali di Ethereum. Uniamo la disciplina del rischio istituzionale 
             con l'esperienza nativa in ambito crypto.
           </p>

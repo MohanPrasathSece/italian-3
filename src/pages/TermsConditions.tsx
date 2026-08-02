@@ -6,7 +6,7 @@ export default function TermsConditions() {
         <p className="text-muted-foreground mb-12">Ultimo aggiornamento: {new Date().toLocaleDateString()}</p>
 
         <p>
-          Si prega di leggere attentamente questi Termini e Condizioni prima di utilizzare la piattaforma VertexIQ.
+          Si prega di leggere attentamente questi Termini e Condizioni prima di utilizzare la piattaforma Everstone Finance.
         </p>
 
         <h2 className="text-2xl font-bold mt-12 mb-4">1. Accettazione</h2>
@@ -21,7 +21,7 @@ export default function TermsConditions() {
 
         <h2 className="text-2xl font-bold mt-12 mb-4">3. Scopo del sito web</h2>
         <p>
-          VertexIQ fornisce una piattaforma educativa e informativa in merito ad asset digitali, strategie di trading e opportunità di investimento in criptovalute.
+          Everstone Finance fornisce una piattaforma educativa e informativa in merito ad asset digitali, strategie di trading e opportunità di investimento in criptovalute.
         </p>
 
         <h2 className="text-2xl font-bold mt-12 mb-4">4. Informativa sui rischi delle criptovalute</h2>
@@ -36,7 +36,7 @@ export default function TermsConditions() {
 
         <h2 className="text-2xl font-bold mt-12 mb-4">6. Nessun rendimento garantito</h2>
         <p>
-          VertexIQ non offre alcuna garanzia in merito alle prestazioni di qualsiasi asset digitale o strategia di trading. Le performance passate non sono indicative dei risultati futuri.
+          Everstone Finance non offre alcuna garanzia in merito alle prestazioni di qualsiasi asset digitale o strategia di trading. Le performance passate non sono indicative dei risultati futuri.
         </p>
 
         <h2 className="text-2xl font-bold mt-12 mb-4">7. Responsabilità dell'utente e uso accettabile</h2>
@@ -46,12 +46,12 @@ export default function TermsConditions() {
 
         <h2 className="text-2xl font-bold mt-12 mb-4">8. Proprietà Intellettuale</h2>
         <p>
-          Il servizio e i suoi contenuti originali (esclusi i contenuti forniti dagli utenti), le caratteristiche e le funzionalità sono e rimarranno di proprietà esclusiva di VertexIQ e dei suoi licenziatari.
+          Il servizio e i suoi contenuti originali (esclusi i contenuti forniti dagli utenti), le caratteristiche e le funzionalità sono e rimarranno di proprietà esclusiva di Everstone Finance e dei suoi licenziatari.
         </p>
 
         <h2 className="text-2xl font-bold mt-12 mb-4">9. Limitazione di Responsabilità</h2>
         <p>
-          In nessun caso VertexIQ, né i suoi direttori, dipendenti, partner, agenti, fornitori o affiliati, saranno responsabili per eventuali danni indiretti, incidentali, speciali, consequenziali o punitivi, inclusi senza limitazione, perdita di profitti, dati, uso, avviamento o altre perdite immateriali, derivanti dal tuo accesso o utilizzo o incapacità di accedere o utilizzare il servizio.
+          In nessun caso Everstone Finance, né i suoi direttori, dipendenti, partner, agenti, fornitori o affiliati, saranno responsabili per eventuali danni indiretti, incidentali, speciali, consequenziali o punitivi, inclusi senza limitazione, perdita di profitti, dati, uso, avviamento o altre perdite immateriali, derivanti dal tuo accesso o utilizzo o incapacità di accedere o utilizzare il servizio.
         </p>
 
         <h2 className="text-2xl font-bold mt-12 mb-4">10. Legge applicabile e controversie</h2>
@@ -66,7 +66,7 @@ export default function TermsConditions() {
 
         <h2 className="text-2xl font-bold mt-12 mb-4">12. Contatti</h2>
         <p>
-          In caso di domande su questi Termini, ti preghiamo di contattarci all'indirizzo legal@vertexiq.com.
+          In caso di domande su questi Termini, ti preghiamo di contattarci.
         </p>
       </div>
     </div>

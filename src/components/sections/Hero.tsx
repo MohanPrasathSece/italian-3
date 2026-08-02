@@ -26,7 +26,7 @@ export function Hero({ onSignup }: { onSignup: () => void }) {
             Investimenti in <span className="text-gradient-gold">crypto</span> di livello istituzionale.
           </h1>
           <p className="mt-6 text-lg text-muted-foreground max-w-lg">
-            Aureon Capital ti offre portafogli gestiti, staking e strategie quantitative
+            Everstone Finance ti offre portafogli gestiti, staking e strategie quantitative
             su oltre 40 asset digitali — con la sicurezza di una banca svizzera.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">

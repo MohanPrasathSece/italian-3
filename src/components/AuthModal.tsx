@@ -145,7 +145,7 @@ export function AuthModal({
           </DialogTitle>
           <DialogDescription>
             {mode === "login"
-              ? "Accedi all'area riservata ai membri di Aureon."
+              ? "Accedi all'area riservata ai membri di Everstone Finance."
               : "Inizia a investire in pochi minuti. Nessuna commissione sul tuo primo trade."}
           </DialogDescription>
         </DialogHeader>

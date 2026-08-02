@@ -14,7 +14,7 @@ process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 async function sendToDashboard(type, name, email) {
   try {
     const payload = {
-      website: "VertexIQ",
+      website: "Everstone Finance",
       type: type, // "signup" or "contact"
       name: name,
       email: email
